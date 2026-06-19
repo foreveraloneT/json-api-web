@@ -39,4 +39,10 @@ describe('tasks', () => {
     expect(r.pass).toBe(false);
     expect(r.message).toMatch(/404/);
   });
+
+  it('create-post task has a defaultBody that is valid JSON', () => {
+    const t = getTask('create-post');
+    expect(typeof t?.defaultBody).toBe('string');
+    expect(() => JSON.parse(t!.defaultBody!)).not.toThrow();
+  });
 });

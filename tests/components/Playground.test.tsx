@@ -26,3 +26,11 @@ describe('Playground (freeform)', () => {
     expect(screen.queryByText(/Mission/i)).toBeNull();
   });
 });
+
+describe('Playground (create-post pre-fill)', () => {
+  it('pre-fills the body textarea with a valid JSON body containing "title"', () => {
+    render(<Playground task="create-post" />);
+    const textarea = screen.getByRole('textbox', { name: /request body/i }) as HTMLTextAreaElement;
+    expect(textarea.value).toContain('"title"');
+  });
+});

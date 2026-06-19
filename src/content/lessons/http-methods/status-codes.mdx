@@ -6,6 +6,7 @@ estMinutes: 6
 ---
 import Playground from '../../../components/Playground.tsx';
 import KnowledgeCheck from '../../../components/KnowledgeCheck.tsx';
+import Callout from '../../../components/Callout.astro';
 
 Every API response starts with a **status code** — a three-digit number that tells you immediately whether the request succeeded or failed, and why. Learning to read status codes is like learning traffic lights: once you know the colours, navigation becomes instant.
 
@@ -31,6 +32,8 @@ Something about the request was wrong. The server could understand the request b
 Something went wrong on the server side. It's not your fault:
 
 - **500 Internal Server Error** — The server crashed or hit an unexpected problem.
+
+<Callout type="note">When you see a 4xx error, read the response body — most APIs include a helpful message explaining exactly what went wrong.</Callout>
 
 ## See a 404 in action
 

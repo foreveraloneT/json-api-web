@@ -9,6 +9,7 @@ export interface TaskDef {
   hint: string;
   successMessage: string;
   expected: { method: HttpMethod; path: string };
+  defaultBody?: string;
 }
 
 export interface ValidationResult { pass: boolean; message: string; }
@@ -34,6 +35,7 @@ const TASKS: Record<string, TaskDef> = {
     hint: 'Choose POST, set the path to /posts, and add a body like {"userId":1,"title":"Hi","body":"..."}.',
     successMessage: 'You created a post — notice the 201 status and the new id!',
     expected: { method: 'POST', path: '/posts' },
+    defaultBody: '{\n  "userId": 1,\n  "title": "My first post",\n  "body": "Hello from the API!"\n}',
   },
   'filter-posts': {
     id: 'filter-posts',

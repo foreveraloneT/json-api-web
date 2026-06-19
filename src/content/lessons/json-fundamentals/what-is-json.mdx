@@ -6,6 +6,7 @@ estMinutes: 6
 ---
 import Playground from '../../../components/Playground.tsx';
 import KnowledgeCheck from '../../../components/KnowledgeCheck.tsx';
+import Callout from '../../../components/Callout.astro';
 
 Imagine you want to describe a person to a computer: their name, age, and whether
 they like cats. **JSON** (JavaScript Object Notation) is a simple, text-based way
@@ -25,11 +26,15 @@ Here's a person in JSON:
 
 The curly braces `{ }` wrap the object. Inside, each piece of data has a **key** (always in double quotes) and a **value** separated by a colon. Multiple key-value pairs are separated by commas.
 
+<Callout type="tip">Strings in JSON must use double quotes — single quotes are not valid JSON.</Callout>
+
 JSON is the most common format used by web APIs to send data back and forth. When you ask an API for information about a user, it replies with JSON. Try it now:
 
 <Playground task="get-user-2" client:visible />
 
 Notice the response is JSON: curly braces `{ }`, `"keys"` in quotes, and values
 after each colon. You just made a real API request to fetch that data!
+
+JSON also supports **arrays** (lists of values in square brackets `[ ]`) and a special **`null`** value that means "nothing here" — the next lesson covers all the types in detail.
 
 <KnowledgeCheck id="json-types" client:visible />

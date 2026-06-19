@@ -13,7 +13,7 @@ export default function Playground({ task, freeform }: Props) {
   if (task && !taskDef) console.warn(`Playground: unknown task id "${task}"`);
   const [method, setMethod] = useState<HttpMethod>(taskDef?.expected.method ?? 'GET');
   const [url, setUrl] = useState<string>(taskDef?.expected.path ?? '/users');
-  const [bodyText, setBodyText] = useState<string>('');
+  const [bodyText, setBodyText] = useState<string>(taskDef?.defaultBody ?? '');
   const [loading, setLoading] = useState(false);
   const [res, setRes] = useState<ApiResponse | null>(null);
   const [duration, setDuration] = useState(0);

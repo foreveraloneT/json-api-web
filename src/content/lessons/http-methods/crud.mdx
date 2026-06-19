@@ -19,20 +19,25 @@ Body: { "userId": 1, "title": "My Post", "body": "Hello!" }
 
 On success, the server responds with **201 Created** and returns the new item — including the `id` the server assigned to it.
 
-## PUT — Replace / Update
+## PUT — Full Replace
 
-**PUT** updates an existing item. Send the full (or partial) updated data to the item's endpoint:
+**PUT** updates an existing item. In most real APIs, PUT *replaces* the entire resource — so you send all the fields you want it to keep, not just the ones you're changing:
 
 ```
 PUT /posts/1
-Body: { "title": "Updated Title" }
+Body: { "userId": 1, "title": "Updated Title", "body": "Full content here" }
 ```
 
-The server merges your fields into the existing record and responds with `200 OK` and the updated item.
+The server responds with `200 OK` and the updated item. (Our mock API keeps things simple and just merges what you send, but remember the real-world rule: PUT means full replacement.)
 
 ## PATCH — Partial Update
 
-**PATCH** is like PUT, but explicitly means "only change what I send." In practice, many APIs treat them the same, and our mock API does too.
+**PATCH** is the method designed for *partial* updates — you only include the fields you want to change, and everything else stays the same. If you only want to update a title, PATCH is the right tool:
+
+```
+PATCH /posts/1
+Body: { "title": "Just the new title" }
+```
 
 ## DELETE — Remove
 
