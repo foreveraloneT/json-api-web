@@ -29,4 +29,14 @@ describe('tasks', () => {
     const r = validateTask('get-user-2', { method: 'POST', url: '/users/2' }, userResponse);
     expect(r.pass).toBe(false);
   });
+
+  it('fails when method+path match but the API returned an error status', () => {
+    const errorResponse: ApiResponse = {
+      status: 404, statusText: 'Not Found', headers: {},
+      body: { error: 'Not found' },
+    };
+    const r = validateTask('get-user-2', { method: 'GET', url: '/users/2' }, errorResponse);
+    expect(r.pass).toBe(false);
+    expect(r.message).toMatch(/404/);
+  });
 });

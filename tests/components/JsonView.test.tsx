@@ -14,4 +14,9 @@ describe('JsonView', () => {
     render(<JsonView value={[1, 2, 3]} />);
     expect(screen.getByText(/1/)).toBeInTheDocument();
   });
+
+  it('renders negative numbers as a single colored token including the minus sign', () => {
+    render(<JsonView value={{ temp: -42 }} />);
+    expect(screen.getByText(/-42/)).toBeInTheDocument();
+  });
 });

@@ -22,11 +22,11 @@ export default function ProgressMenu() {
       {open && (
         <div class="absolute right-0 mt-2 max-h-[70vh] w-72 overflow-auto rounded-2xl border border-brand-100 bg-white p-3 shadow-lg">
           {MODULES.map(m => (
-            <div class="mb-3">
+            <div key={m.id} class="mb-3">
               <p class="mb-1 text-xs font-bold uppercase tracking-wide text-brand-600">{m.title}</p>
               <ul class="space-y-1">
                 {m.lessons.map(l => (
-                  <li>
+                  <li key={l.slug}>
                     <a href={`/lessons/${l.slug}`} class="flex items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-brand-50">
                       <span>{isComplete(l.slug) ? '✅' : '⬜️'}</span>
                       <span>{l.title}</span>

@@ -7,6 +7,7 @@ export default function KnowledgeCheck({ id, onComplete }: Props) {
   const quiz = getQuiz(id);
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<number | null>(null);
+  const [done, setDone] = useState(false);
 
   if (!quiz) {
     console.warn(`KnowledgeCheck: unknown quiz id "${id}"`);
@@ -18,7 +19,7 @@ export default function KnowledgeCheck({ id, onComplete }: Props) {
   const last = index === quiz.questions.length - 1;
 
   function next() {
-    if (last) { onComplete?.(); return; }
+    if (last) { setDone(true); onComplete?.(); return; }
     setIndex(i => i + 1);
     setChosen(null);
   }
@@ -37,6 +38,7 @@ export default function KnowledgeCheck({ id, onComplete }: Props) {
             : 'border-slate-200 bg-white opacity-70';
           return (
             <button
+              key={i}
               disabled={answered}
               onClick={() => setChosen(i)}
               class={`rounded-lg border px-3 py-2 text-left text-sm ${state}`}
@@ -51,9 +53,11 @@ export default function KnowledgeCheck({ id, onComplete }: Props) {
           <p class={correct ? 'text-emerald-700' : 'text-rose-700'}>
             {correct ? '✅ Correct!' : '❌ Not quite.'} {q.explanation}
           </p>
-          <button onClick={next} class="mt-2 rounded-full bg-brand-500 px-4 py-1.5 font-bold text-white hover:bg-brand-600">
-            {last ? 'Finish' : 'Next question'}
-          </button>
+          {!done && (
+            <button onClick={next} class="mt-2 rounded-full bg-brand-500 px-4 py-1.5 font-bold text-white hover:bg-brand-600">
+              {last ? 'Finish' : 'Next question'}
+            </button>
+          )}
         </div>
       )}
     </div>

@@ -25,6 +25,8 @@ export default function Playground({ task, freeform }: Props) {
 
   async function send() {
     setJsonError(null);
+    setRes(null);
+    setFeedback(null);
     let parsedBody: unknown = undefined;
     if (needsBody && bodyText.trim()) {
       try { parsedBody = JSON.parse(bodyText); }
@@ -56,7 +58,8 @@ export default function Playground({ task, freeform }: Props) {
       <div class="flex flex-wrap items-center gap-2">
         <select
           value={method}
-          onChange={(e) => setMethod((e.target as HTMLSelectElement).value as HttpMethod)}
+          onChange={(e) => { setMethod((e.target as HTMLSelectElement).value as HttpMethod); setJsonError(null); }}
+          aria-label="HTTP method"
           class="rounded-lg border border-slate-300 px-2 py-2 font-mono text-sm"
         >
           {METHODS.map(m => <option value={m}>{m}</option>)}

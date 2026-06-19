@@ -2,7 +2,7 @@ import { useMemo } from 'preact/hooks';
 
 interface Props { value: unknown; }
 
-const TOKEN = /("(\\.|[^"\\])*"\s*:)|("(\\.|[^"\\])*")|(\b\d+(\.\d+)?\b)|\b(true|false|null)\b/g;
+const TOKEN = /("(\\.|[^"\\])*"\s*:)|("(\\.|[^"\\])*")|((?<!["\w])-?\d+(\.\d+)?)|\b(true|false|null)\b/g;
 
 function highlight(json: string): string {
   return json

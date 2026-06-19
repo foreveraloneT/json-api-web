@@ -65,7 +65,7 @@ function normalize(path: string): string {
 export function validateTask(
   id: string,
   attempt: AttemptedRequest,
-  _response: ApiResponse // _response: reserved for future response-body-based validation
+  response: ApiResponse
 ): ValidationResult {
   const task = TASKS[id];
   if (!task) return { pass: false, message: 'Unknown task.' };
@@ -75,6 +75,9 @@ export function validateTask(
   }
   if (normalize(attempt.url) !== normalize(task.expected.path)) {
     return { pass: false, message: `The path isn't quite right. ${task.hint}` };
+  }
+  if (response.status >= 400) {
+    return { pass: false, message: `Almost! Your request reached the right endpoint, but the API responded with an error (status ${response.status}). Check your request and try again.` };
   }
   return { pass: true, message: task.successMessage };
 }
