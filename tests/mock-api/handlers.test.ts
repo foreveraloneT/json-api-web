@@ -26,9 +26,20 @@ describe('GET collections and items', () => {
   });
 
   it('GET /users/2/posts returns that user\'s posts', () => {
+    const res = handle('GET', '/users/2/posts');
+    expect(res.status).toBe(200);
+    expect((res.body as unknown[]).length).toBe(1);
+  });
+
+  it('GET /users/1/posts returns all posts for user 1', () => {
     const res = handle('GET', '/users/1/posts');
     expect(res.status).toBe(200);
     expect((res.body as unknown[]).length).toBe(2);
+  });
+
+  it('GET /users/1/posts/1 returns 404 for 4-segment path', () => {
+    const res = handle('GET', '/users/1/posts/1');
+    expect(res.status).toBe(404);
   });
 
   it('GET /posts?userId=2 filters by query', () => {
@@ -75,5 +86,23 @@ describe('POST / PUT / PATCH / DELETE', () => {
 
   it('returns 405 for an unsupported method on a known path', () => {
     expect(handle('DELETE', '/users').status).toBe(405);
+  });
+
+  it('POST /users returns 405 (read-only collection)', () => {
+    const res = handle('POST', '/users', { name: 'New User', email: 'new@example.com', username: 'new' });
+    expect(res.status).toBe(405);
+  });
+
+  it('DELETE /todos/1 returns 405 (read-only collection)', () => {
+    const res = handle('DELETE', '/todos/1');
+    expect(res.status).toBe(405);
+  });
+
+  it('PATCH /posts/1 merges fields and preserves existing ones', () => {
+    const res = handle('PATCH', '/posts/1', { title: 'Patched' });
+    expect(res.status).toBe(200);
+    const updated = res.body as { title: string; body: string };
+    expect(updated.title).toBe('Patched');
+    expect(updated.body).toBe('My first post about APIs.');
   });
 });

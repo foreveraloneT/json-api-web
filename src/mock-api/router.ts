@@ -11,5 +11,5 @@ export function parsePath(url: string): ParsedPath {
   const segments = pathname.split('/').filter(Boolean);
   const query: Record<string, string> = {};
   u.searchParams.forEach((v, k) => { query[k] = v; });
-  return { pathname: pathname === '' ? '/' : pathname, segments, query };
+  return { pathname, segments, query };
 }

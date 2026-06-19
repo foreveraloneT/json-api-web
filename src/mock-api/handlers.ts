@@ -17,6 +17,9 @@ const methodNotAllowed = () => res(405, 'Method Not Allowed', { error: 'Method n
 const COLLECTIONS = ['users', 'posts', 'todos'] as const;
 type Collection = (typeof COLLECTIONS)[number];
 
+/** Collections that allow mutations (POST, PUT, PATCH, DELETE on items). */
+const WRITABLE_COLLECTIONS: readonly string[] = ['posts'];
+
 function isCollection(name: string): name is Collection {
   return (COLLECTIONS as readonly string[]).includes(name);
 }
@@ -28,6 +31,9 @@ function nextId(items: { id: number }[]): number {
 export function handle(method: HttpMethod, url: string, body?: unknown): ApiResponse {
   const { segments, query } = parsePath(url);
   if (segments.length === 0) return notFound();
+
+  // Reject paths deeper than 3 segments (/resource/:id/sub is max)
+  if (segments.length > 3) return notFound();
 
   const [resource, idStr, sub] = segments;
   if (!isCollection(resource)) return notFound();
@@ -58,6 +64,7 @@ export function handle(method: HttpMethod, url: string, body?: unknown): ApiResp
         return ok(items);
       }
       case 'POST': {
+        if (!WRITABLE_COLLECTIONS.includes(resource)) return methodNotAllowed();
         if (typeof body !== 'object' || body === null || Array.isArray(body)) {
           return badRequest('Request body must be a JSON object');
         }
@@ -77,8 +84,10 @@ export function handle(method: HttpMethod, url: string, body?: unknown): ApiResp
   switch (method) {
     case 'GET':
       return index === -1 ? notFound() : ok(items[index]);
+    // PUT and PATCH share merge semantics intentionally — kept simple for beginners.
     case 'PUT':
     case 'PATCH': {
+      if (!WRITABLE_COLLECTIONS.includes(resource)) return methodNotAllowed();
       if (index === -1) return notFound();
       if (typeof body !== 'object' || body === null || Array.isArray(body)) {
         return badRequest('Request body must be a JSON object');
@@ -87,6 +96,7 @@ export function handle(method: HttpMethod, url: string, body?: unknown): ApiResp
       return ok(items[index]);
     }
     case 'DELETE':
+      if (!WRITABLE_COLLECTIONS.includes(resource)) return methodNotAllowed();
       if (index === -1) return notFound();
       items.splice(index, 1);
       return ok({ deleted: true });

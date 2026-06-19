@@ -15,7 +15,7 @@ describe('store', () => {
     expect(getDb().users.length).toBe(3);
   });
 
-  it('does not mutate the original seed', async () => {
+  it('does not mutate the original seed', () => {
     getDb().users[0].name = 'CHANGED';
     resetDb();
     expect(getDb().users[0].name).toBe('Ada Lovelace');

@@ -7,6 +7,7 @@ function clone(db: DbShape): DbShape {
 
 let db: DbShape = clone(seed);
 
+/** Returns the live, mutable db. Mutations are intentional and persist until resetDb(). */
 export function getDb(): DbShape {
   return db;
 }
