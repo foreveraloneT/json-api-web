@@ -65,7 +65,7 @@ function normalize(path: string): string {
 export function validateTask(
   id: string,
   attempt: AttemptedRequest,
-  _response: ApiResponse
+  _response: ApiResponse // _response: reserved for future response-body-based validation
 ): ValidationResult {
   const task = TASKS[id];
   if (!task) return { pass: false, message: 'Unknown task.' };

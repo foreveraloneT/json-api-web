@@ -30,8 +30,41 @@ describe('progress store', () => {
 
   it('degrades gracefully if localStorage throws', () => {
     const orig = Storage.prototype.setItem;
+    // Clear localStorage so load() won't read stale data and clobber in-memory state
+    localStorage.clear();
     Storage.prototype.setItem = () => { throw new Error('blocked'); };
-    expect(() => markComplete('x')).not.toThrow();
-    Storage.prototype.setItem = orig;
+    try {
+      expect(() => markComplete('x')).not.toThrow();
+      // state must still be held in memory despite write failure
+      expect(isComplete('x')).toBe(true);
+    } finally {
+      Storage.prototype.setItem = orig;
+    }
+  });
+
+  it('holds state in memory when both getItem and setItem throw (full private-mode)', () => {
+    const origGet = Storage.prototype.getItem;
+    const origSet = Storage.prototype.setItem;
+    Storage.prototype.getItem = () => { throw new Error('blocked'); };
+    Storage.prototype.setItem = () => { throw new Error('blocked'); };
+    try {
+      markComplete('y');
+      expect(isComplete('y')).toBe(true);
+    } finally {
+      Storage.prototype.getItem = origGet;
+      Storage.prototype.setItem = origSet;
+    }
+  });
+
+  it('ignores corrupt localStorage data without crashing', () => {
+    // Wrong shape: valid JSON but missing completed array
+    localStorage.setItem('jaa.progress', '{}');
+    expect(getProgress().completed).toEqual([]);
+    expect(isComplete('anything')).toBe(false);
+
+    // Also handles invalid JSON
+    localStorage.setItem('jaa.progress', 'not json');
+    expect(() => getProgress()).not.toThrow();
+    expect(() => isComplete('anything')).not.toThrow();
   });
 });

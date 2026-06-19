@@ -7,7 +7,13 @@ let memory: Progress = { completed: [] };
 function load(): Progress {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) memory = JSON.parse(raw) as Progress;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && Array.isArray(parsed.completed)) {
+        memory = parsed as Progress;
+      }
+      // else: ignore corrupt/legacy data, keep current memory
+    }
   } catch {
     /* private mode or unavailable — fall back to memory */
   }
