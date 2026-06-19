@@ -1,0 +1,46 @@
+---
+title: "REST Principles"
+module: "What is an API / REST"
+order: 3
+estMinutes: 7
+---
+import Playground from '../../../components/Playground.tsx';
+
+**REST** (Representational State Transfer) is a style of designing web APIs. It's not a strict standard — more a set of common-sense principles that most APIs follow. Understanding REST means you can pick up any API and quickly figure out how it works.
+
+## The key REST ideas
+
+### 1. Resources have URLs
+
+Every "thing" the API manages lives at a stable, predictable address. `/users/2` always refers to user 2. You don't send a command like "please look up user 2" — you just point at the address.
+
+### 2. Use standard HTTP methods
+
+REST APIs rely on the built-in HTTP methods to express intent:
+
+- **GET** to read
+- **POST** to create
+- **PUT / PATCH** to update
+- **DELETE** to remove
+
+You don't need a separate `/deleteUser` endpoint because `DELETE /users/2` already expresses the action clearly.
+
+### 3. Each request is independent (stateless)
+
+The server doesn't remember you between requests. Every request must include all the information the server needs to respond. This makes REST APIs simple to scale — any server in a cluster can handle any request.
+
+### 4. Responses carry data, not instructions
+
+The server responds with data (JSON), not commands for your app. Your app decides what to do with the data — display it, store it, transform it.
+
+## Why does this matter?
+
+These principles mean REST APIs are **predictable**. Once you know them, you can use almost any REST API without reading a lot of documentation first — the pattern is always the same.
+
+## Explore freely
+
+Try any path and method combination in the sandbox below. Notice how the URL structure tells you exactly what you're accessing:
+
+<Playground freeform client:visible />
+
+Try `GET /users`, then `GET /users/1/posts` (a nested resource), then a method that doesn't make sense for that path (like `DELETE /users`) and watch the `405 Method Not Allowed` response — REST APIs communicate errors through status codes too.

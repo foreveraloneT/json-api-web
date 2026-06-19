@@ -1,0 +1,67 @@
+---
+title: "Headers"
+module: "Requests in Depth"
+order: 2
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+
+If the URL says *what* you want and the body says *what data you're sending*, then **headers** are the sticky-notes attached to the envelope — they carry extra context about the request or response.
+
+## What are headers?
+
+Headers are key-value pairs sent along with every HTTP request and response. They're metadata: information *about* the message rather than the message itself.
+
+You've already seen one without knowing it. In every response from our mock API there's a header:
+
+```
+Content-Type: application/json
+```
+
+This tells the client: "The body I'm sending is JSON." Without this header, the client would have to guess the format.
+
+## Common request headers
+
+**`Content-Type`** — Tells the server what format your request body is in. When sending JSON you'd set:
+```
+Content-Type: application/json
+```
+
+**`Authorization`** — Carries credentials. Many real APIs require you to include an API key or token here:
+```
+Authorization: Bearer eyJhbGci...
+```
+
+**`Accept`** — Tells the server what response formats you can handle:
+```
+Accept: application/json
+```
+
+## Common response headers
+
+**`Content-Type`** — What format the response body is in (almost always `application/json` for REST APIs).
+
+**`Content-Length`** — How many bytes the response body contains.
+
+**`Cache-Control`** — Instructions for how long a client or proxy can cache the response.
+
+## Headers in the mock API
+
+Our mock API always sets `Content-Type: application/json` on responses. That's visible in the playground response pane. Real APIs often add many more headers (rate-limit info, request IDs for debugging, CORS settings, etc.).
+
+## See it in action
+
+Make a request and look at the response — the `Content-Type` header is always set:
+
+<Playground task="get-user-2" client:visible />
+
+In the response, even though the playground only shows the body and status, `Content-Type: application/json` is included in every response from our API. In a real app or browser dev tools, you'd see the full list of headers in the Network tab.
+
+## Headers you'll encounter on real APIs
+
+Once you start using real APIs, you'll quickly run into:
+- **`Authorization: Bearer <token>`** for authenticated requests
+- **`X-RateLimit-Remaining`** to know how many requests you have left
+- **`ETag`** and **`Last-Modified`** for caching
+
+Headers are how the client and server communicate metadata without mixing it into the actual data.

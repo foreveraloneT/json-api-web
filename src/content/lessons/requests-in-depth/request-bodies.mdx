@@ -1,0 +1,58 @@
+---
+title: "Request Bodies"
+module: "Requests in Depth"
+order: 3
+estMinutes: 7
+---
+import Playground from '../../../components/Playground.tsx';
+
+So far you've been making GET requests, which only need a URL. But when you want to **create or update data**, you need to send information to the server — and that's what a **request body** is for.
+
+## What is a request body?
+
+A request body is a chunk of data you include with a POST, PUT, or PATCH request. It's how you tell the server: "Here's the thing I want you to create (or update)."
+
+For REST APIs, the body is almost always **JSON**.
+
+## Anatomy of a POST request
+
+```
+POST /posts
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "title": "My First Post",
+  "body": "Learning about request bodies today!"
+}
+```
+
+Three things to notice:
+1. The method is **POST** (creates a new item)
+2. The `Content-Type: application/json` header tells the server the body is JSON
+3. The body is a valid JSON object with the fields the resource needs
+
+## What the server does with it
+
+The server reads the JSON body, validates it, assigns a new `id`, stores it, and replies with **201 Created** along with the newly created object (including the id).
+
+## Rules for a valid JSON body
+
+- Wrap the whole thing in curly braces `{ }`
+- All keys must be in **double quotes**
+- String values must be in **double quotes**
+- Number values have no quotes
+- End each key-value pair with a comma — except the last one
+- No trailing commas!
+
+A common mistake is using single quotes (`'name'`) instead of double quotes (`"name"`) — JSON requires double quotes everywhere.
+
+## Build a post and send it
+
+The playground pre-fills a valid body for you. Click Send to create a new post and watch for the `201 Created` response with a new `id`:
+
+<Playground task="create-post" client:visible />
+
+Now try modifying the body — change the title, or set `userId` to `2` instead of `1`. Each time you send, the server creates a new post with the id incrementing. (The data resets when you refresh the page, since this is a mock API.)
+
+You've now made it through all four modules! You know what JSON is, how APIs and REST work, what the HTTP methods do, and how requests are structured end-to-end. Time to mark this lesson complete and celebrate.

@@ -1,0 +1,57 @@
+---
+title: "Status Codes"
+module: "HTTP Methods & Status Codes"
+order: 3
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+import KnowledgeCheck from '../../../components/KnowledgeCheck.tsx';
+
+Every API response starts with a **status code** — a three-digit number that tells you immediately whether the request succeeded or failed, and why. Learning to read status codes is like learning traffic lights: once you know the colours, navigation becomes instant.
+
+## The three families you'll see most
+
+### 2xx — Success
+
+The request worked. The exact code tells you what happened:
+
+- **200 OK** — The most common success. Data is coming back.
+- **201 Created** — A new resource was created (response to a POST).
+
+### 4xx — Your mistake
+
+Something about the request was wrong. The server could understand the request but couldn't fulfil it as written:
+
+- **400 Bad Request** — The data you sent was malformed (e.g. invalid JSON).
+- **404 Not Found** — The resource doesn't exist at that address.
+- **405 Method Not Allowed** — You used the wrong HTTP method on that endpoint.
+
+### 5xx — Server's mistake
+
+Something went wrong on the server side. It's not your fault:
+
+- **500 Internal Server Error** — The server crashed or hit an unexpected problem.
+
+## See a 404 in action
+
+Try requesting a user that doesn't exist. Change the path to `/users/999` and click Send:
+
+<Playground freeform client:visible />
+
+You should get back `404 Not Found` with `{ "error": "Not found" }`. The status code tells your app "stop, this id doesn't exist" — no parsing needed to detect failure.
+
+## Why this matters
+
+Status codes let you write clean error-handling code:
+
+```js
+if (response.status === 404) {
+  showMessage("That item doesn't exist!");
+} else if (response.status >= 500) {
+  showMessage("Server error — try again later.");
+}
+```
+
+Without status codes, you'd have to parse the body to figure out what went wrong. With them, a single number tells the whole story.
+
+<KnowledgeCheck id="http-methods" client:visible />

@@ -1,0 +1,46 @@
+---
+title: "Resources & Endpoints"
+module: "What is an API / REST"
+order: 2
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+
+APIs don't just have random URLs. They're organised around **resources** — the "things" the API knows about — and **endpoints** — the specific addresses you use to access those things.
+
+## Resources
+
+A **resource** is any kind of entity that the API manages. In our mock API there are three resources:
+
+- **Users** — people with a name, email, and username
+- **Posts** — blog-style entries written by users
+- **Todos** — tasks that belong to a user
+
+Think of resources like tables in a spreadsheet: each one is a category of thing, and each row is one item.
+
+## Endpoints
+
+An **endpoint** is an address (URL) that points to a resource or a specific item within it. The pattern is predictable:
+
+| Endpoint | What you get |
+|---|---|
+| `/users` | The full list of users |
+| `/users/2` | Just user number 2 |
+| `/posts` | The full list of posts |
+| `/posts/1` | Just post number 1 |
+
+The first part after the slash (`/users`, `/posts`) identifies the resource type. A number after that (`/users/2`) drills down to one specific item.
+
+## Collections vs. single items
+
+When you request the **collection** (`/users`), you get an array of all users. When you add an **id** (`/users/2`), you get one object. Most APIs follow this pattern.
+
+## Try the collection
+
+Fetch the full list of users:
+
+<Playground task="list-users" client:visible />
+
+The response is an array `[ ]` containing three user objects. Each user is a **resource item**. The endpoint `/users` is the **collection endpoint** for the users resource.
+
+Now change the path to `/users/1` and click Send again to see just the first user. That's the **item endpoint**.

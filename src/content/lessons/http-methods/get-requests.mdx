@@ -1,0 +1,40 @@
+---
+title: "GET & Reading Data"
+module: "HTTP Methods & Status Codes"
+order: 1
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+import KnowledgeCheck from '../../../components/KnowledgeCheck.tsx';
+
+**GET** is the most common HTTP method. Its job is simple: **read data without changing anything**. When you open a webpage, your browser sends a GET request. When an app loads your profile, it sends a GET request.
+
+## The golden rule of GET
+
+GET is **safe** and **idempotent**:
+- **Safe** means it doesn't change anything on the server. Reading a book doesn't damage it.
+- **Idempotent** means sending the same GET request ten times gives the same result each time.
+
+This is why browsers can safely refresh pages (they just re-send the GET) and why caches can store GET responses.
+
+## Collection vs. item
+
+GET works at two levels:
+
+**Collection** — `/users` returns every user as an array. Use this when you want a list.
+
+**Item** — `/users/2` returns just one user (the one with id 2). Use this when you know the exact id.
+
+## In the browser
+
+Every time you type a URL in your browser and press Enter, you're doing a GET request. The browser GETs the HTML, CSS, images — all of it. REST APIs just use the same mechanism for data instead of web pages.
+
+## Try it
+
+Fetch user number 2 by id:
+
+<Playground task="get-user-2" client:visible />
+
+The response comes back with a `200 OK` status — that means success. The body is a JSON object with the user's details. Note there's no body in the request (GET requests never have a body — you put all the information in the URL).
+
+<KnowledgeCheck id="http-methods" client:visible />
