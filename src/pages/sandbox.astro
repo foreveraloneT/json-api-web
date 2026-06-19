@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Playground from '../components/Playground.tsx';
+---
+<BaseLayout title="Sandbox">
+  <h1 class="mb-2 text-3xl font-extrabold text-ink-900">Sandbox</h1>
+  <p class="mb-6 text-ink-700">
+    Free play — try any route: <code>/users</code>, <code>/users/1/posts</code>,
+    <code>/posts?userId=2</code>, or POST to <code>/posts</code>.
+  </p>
+  <Playground freeform client:load />
+</BaseLayout>

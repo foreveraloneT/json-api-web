@@ -1,17 +1,31 @@
 ---
-
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MODULES } from '../lib/lessons';
+const firstSlug = MODULES[0].lessons[0].slug;
 ---
+<BaseLayout>
+  <section class="text-center">
+    <h1 class="text-4xl font-extrabold text-ink-900">Learn APIs &amp; JSON by doing</h1>
+    <p class="mx-auto mt-3 max-w-xl text-lg text-ink-700">
+      Short, friendly lessons with a live playground. No setup, no accounts — just
+      send real requests and watch what comes back.
+    </p>
+    <a href={`/lessons/${firstSlug}`} class="mt-6 inline-block rounded-full bg-brand-500 px-6 py-3 font-bold text-white hover:bg-brand-600">
+      Start the first lesson →
+    </a>
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <section class="mt-12 grid gap-6">
+    {MODULES.map((m, i) => (
+      <div class="rounded-2xl border border-brand-100 bg-white p-5">
+        <p class="text-xs font-bold uppercase tracking-wide text-brand-600">Module {i + 1}</p>
+        <h2 class="mb-3 text-xl font-extrabold text-ink-900">{m.title}</h2>
+        <ul class="grid gap-1">
+          {m.lessons.map(l => (
+            <li><a href={`/lessons/${l.slug}`} class="text-ink-900 hover:text-brand-600">→ {l.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</BaseLayout>
