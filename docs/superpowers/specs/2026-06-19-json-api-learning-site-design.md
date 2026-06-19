@@ -102,9 +102,12 @@ malformed lessons fail the build rather than shipping broken.
 | **4 · Requests in Depth** | URLs & query params · Headers · Request bodies — building a full request |
 
 ### Lesson completion & flow
-- A "Next lesson →" button at the bottom of each lesson.
-- A lesson is marked complete when its **knowledge check is passed**, or — for a
-  lesson without a check — when the learner clicks "Mark complete & continue".
+- A "Mark complete & continue →" button at the bottom of each lesson advances to
+  the next lesson and records completion.
+- **Implementation note:** completion is driven uniformly by that button on every
+  lesson (not by passing the knowledge check). Knowledge checks are low-stakes
+  self-checks — a learner can complete a lesson without passing the quiz, which is
+  intentionally non-punitive for beginners.
 
 ## 5. Mock API Engine
 
