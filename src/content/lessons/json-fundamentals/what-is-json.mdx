@@ -1,0 +1,35 @@
+---
+title: "What is JSON?"
+module: "JSON Fundamentals"
+order: 1
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+import KnowledgeCheck from '../../../components/KnowledgeCheck.tsx';
+
+Imagine you want to describe a person to a computer: their name, age, and whether
+they like cats. **JSON** (JavaScript Object Notation) is a simple, text-based way
+to write down information like that so computers can read and share it.
+
+JSON was designed to be easy for both humans to read and machines to parse. It looks a lot like a dictionary or a list — you've probably seen something similar in everyday life.
+
+Here's a person in JSON:
+
+```json
+{
+  "name": "Ada Lovelace",
+  "age": 36,
+  "likesCats": true
+}
+```
+
+The curly braces `{ }` wrap the object. Inside, each piece of data has a **key** (always in double quotes) and a **value** separated by a colon. Multiple key-value pairs are separated by commas.
+
+JSON is the most common format used by web APIs to send data back and forth. When you ask an API for information about a user, it replies with JSON. Try it now:
+
+<Playground task="get-user-2" client:visible />
+
+Notice the response is JSON: curly braces `{ }`, `"keys"` in quotes, and values
+after each colon. You just made a real API request to fetch that data!
+
+<KnowledgeCheck id="json-types" client:visible />
