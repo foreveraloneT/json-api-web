@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { MODULES } from '../lib/lessons';
+import { withBase } from '../lib/url';
 const firstSlug = MODULES[0].lessons[0].slug;
 ---
 <BaseLayout>
@@ -10,7 +11,7 @@ const firstSlug = MODULES[0].lessons[0].slug;
       Short, friendly lessons with a live playground. No setup, no accounts — just
       send real requests and watch what comes back.
     </p>
-    <a href={`/lessons/${firstSlug}`} class="mt-6 inline-block rounded-full bg-brand-500 px-6 py-3 font-bold text-white hover:bg-brand-600">
+    <a href={withBase(`/lessons/${firstSlug}`)} class="mt-6 inline-block rounded-full bg-brand-500 px-6 py-3 font-bold text-white hover:bg-brand-600">
       Start the first lesson →
     </a>
   </section>
@@ -22,7 +23,7 @@ const firstSlug = MODULES[0].lessons[0].slug;
         <h2 class="mb-3 text-xl font-extrabold text-ink-900">{m.title}</h2>
         <ul class="grid gap-1">
           {m.lessons.map(l => (
-            <li><a href={`/lessons/${l.slug}`} class="text-ink-900 hover:text-brand-600">→ {l.title}</a></li>
+            <li><a href={withBase(`/lessons/${l.slug}`)} class="text-ink-900 hover:text-brand-600">→ {l.title}</a></li>
           ))}
         </ul>
       </div>

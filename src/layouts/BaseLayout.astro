@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import ProgressMenu from '../components/ProgressMenu.tsx';
+import { withBase } from '../lib/url';
 const { title = 'JSON & API Academy' } = Astro.props;
 ---
 <!doctype html>
@@ -15,7 +16,7 @@ const { title = 'JSON & API Academy' } = Astro.props;
   <body class="min-h-screen">
     <header class="sticky top-0 z-20 bg-brand-50/90 backdrop-blur border-b border-brand-100">
       <div class="mx-auto max-w-5xl flex items-center gap-3 px-4 py-3">
-        <a href="/" class="flex items-center gap-2 font-extrabold text-brand-700">
+        <a href={withBase('/')} class="flex items-center gap-2 font-extrabold text-brand-700">
           <span class="grid place-items-center w-9 h-9 rounded-xl bg-brand-500 text-white">{`{ }`}</span>
           JSON &amp; API Academy
         </a>

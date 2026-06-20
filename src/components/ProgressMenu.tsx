@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { MODULES, ALL_LESSON_SLUGS } from '../lib/lessons';
 import { completionRatio, isComplete } from '../lib/progress';
+import { withBase } from '../lib/url';
 
 export default function ProgressMenu() {
   const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ export default function ProgressMenu() {
               <ul class="space-y-1">
                 {m.lessons.map(l => (
                   <li key={l.slug}>
-                    <a href={`/lessons/${l.slug}`} class="flex items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-brand-50">
+                    <a href={withBase(`/lessons/${l.slug}`)} class="flex items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-brand-50">
                       <span>{isComplete(l.slug) ? '✅' : '⬜️'}</span>
                       <span>{l.title}</span>
                     </a>

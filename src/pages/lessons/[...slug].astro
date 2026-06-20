@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LessonComplete from '../../components/LessonComplete.tsx';
 import { nextSlug } from '../../lib/lessons';
+import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const next = nextSlug(entry.id);
-const nextHref = next ? `/lessons/${next}` : null;
+const nextHref = next ? withBase(`/lessons/${next}`) : null;
 ---
 <BaseLayout title={entry.data.title}>
   <article class="prose-academy">

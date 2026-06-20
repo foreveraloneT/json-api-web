@@ -7,6 +7,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://foreveralonet.github.io',
+  base: '/json-api-web',
+
   integrations: [preact(), mdx()],
 
   vite: {
