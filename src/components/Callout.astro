@@ -1,0 +1,8 @@
+---
+const { type = 'tip' } = Astro.props;
+const icon = type === 'warn' ? '⚠️' : type === 'note' ? '📝' : '💡';
+---
+<aside class="my-4 flex gap-3 rounded-xl border border-brand-200 bg-brand-50 p-4">
+  <span>{icon}</span>
+  <div class="text-sm"><slot /></div>
+</aside>

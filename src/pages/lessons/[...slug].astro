@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LessonComplete from '../../components/LessonComplete.tsx';
+import { nextSlug } from '../../lib/lessons';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const next = nextSlug(entry.id);
+const nextHref = next ? `/lessons/${next}` : null;
+---
+<BaseLayout title={entry.data.title}>
+  <article class="prose-academy">
+    <p class="text-xs font-bold uppercase tracking-wide text-brand-600">{entry.data.module}</p>
+    <h1 class="mb-6 text-3xl font-extrabold text-ink-900">{entry.data.title}</h1>
+    <Content />
+    <LessonComplete client:load slug={entry.id} nextHref={nextHref} />
+  </article>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+title: "Client & Server"
+module: "What is an API / REST"
+order: 1
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+
+Every time you use an app — check the weather, look at your feed, order a pizza — two things are happening: a **client** asks, and a **server** answers.
+
+## The client
+
+The **client** is whatever initiates the conversation. It could be:
+- A web browser showing a webpage
+- A mobile app on your phone
+- Another computer program
+
+The client's job is to **make requests**: "Give me the weather in Tokyo," or "Show me the user with id 5."
+
+## The server
+
+The **server** listens for requests and **sends back a response**. It usually:
+- Looks up data in a database
+- Performs some logic
+- Returns the result — very often as JSON
+
+Think of a restaurant: you (the client) tell the waiter what you want; the kitchen (the server) prepares it and sends it back.
+
+## What is an API?
+
+**API** stands for *Application Programming Interface*. It's the agreed-upon language that the client and server use to talk to each other. The server says: "If you want a user, send a request to `/users/:id` and I'll reply with their information in JSON."
+
+The mock API in this course plays the server. It has users, posts, and todos stored in memory. You — through the Playground — are the client.
+
+## Try it now
+
+Ask the server for the details of user number 2:
+
+<Playground task="get-user-2" client:visible />
+
+The Playground sent your request to the mock server (the client made the ask), and the server responded with JSON (Grace Hopper's data). That exchange — request and response — is the heartbeat of every API on the web.

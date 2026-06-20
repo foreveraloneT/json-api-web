@@ -1,0 +1,60 @@
+---
+title: "JSON Data Types"
+module: "JSON Fundamentals"
+order: 2
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+import KnowledgeCheck from '../../../components/KnowledgeCheck.tsx';
+
+JSON supports exactly **six data types**. Knowing them means you can read any JSON document — no matter how complex — because everything is built from these six building blocks.
+
+## The six types
+
+**String** — Text wrapped in double quotes. Always double quotes, never single.
+```json
+"Hello, world"
+```
+
+**Number** — Integers or decimals, no quotes needed.
+```json
+42
+3.14
+-7
+```
+
+**Boolean** — Either `true` or `false` (lowercase, no quotes).
+```json
+true
+false
+```
+
+**Null** — Represents "no value" or "empty". Written as `null`.
+```json
+null
+```
+
+**Array** — An ordered list of values inside square brackets `[ ]`, separated by commas. The values can be any type.
+```json
+["apple", "banana", "cherry"]
+[1, 2, 3]
+```
+
+**Object** — A collection of key-value pairs inside curly braces `{ }`. Keys must be strings.
+```json
+{
+  "name": "Grace Hopper",
+  "age": 85,
+  "active": true
+}
+```
+
+## Seeing them all at once
+
+The best way to recognise types in the wild is to look at a real API response. Hit the button below to fetch the list of all users — you'll see strings, numbers, and objects all in one response:
+
+<Playground task="list-users" client:visible />
+
+Look at the response. Each user is an **object** `{ }`. The `id` is a **number**, the `name` and `email` are **strings**. The whole list is an **array** `[ ]` of those objects.
+
+<KnowledgeCheck id="json-types" client:visible />

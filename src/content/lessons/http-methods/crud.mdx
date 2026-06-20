@@ -1,0 +1,64 @@
+---
+title: "POST, PUT & DELETE (CRUD)"
+module: "HTTP Methods & Status Codes"
+order: 2
+estMinutes: 8
+---
+import Playground from '../../../components/Playground.tsx';
+
+Most apps need to do more than just read data. They need to **create**, **update**, and **delete** things too. Together with GET, these four operations are called **CRUD** — Create, Read, Update, Delete.
+
+## POST — Create
+
+**POST** adds a new item to a collection. You send the data for the new item in the **request body** as JSON.
+
+```
+POST /posts
+Body: { "userId": 1, "title": "My Post", "body": "Hello!" }
+```
+
+On success, the server responds with **201 Created** and returns the new item — including the `id` the server assigned to it.
+
+## PUT — Full Replace
+
+**PUT** updates an existing item. In most real APIs, PUT *replaces* the entire resource — so you send all the fields you want it to keep, not just the ones you're changing:
+
+```
+PUT /posts/1
+Body: { "userId": 1, "title": "Updated Title", "body": "Full content here" }
+```
+
+The server responds with `200 OK` and the updated item. (Our mock API keeps things simple and just merges what you send, but remember the real-world rule: PUT means full replacement.)
+
+## PATCH — Partial Update
+
+**PATCH** is the method designed for *partial* updates — you only include the fields you want to change, and everything else stays the same. If you only want to update a title, PATCH is the right tool:
+
+```
+PATCH /posts/1
+Body: { "title": "Just the new title" }
+```
+
+## DELETE — Remove
+
+**DELETE** removes an item permanently (well, until you refresh — the mock API resets!). No body needed:
+
+```
+DELETE /posts/1
+```
+
+On success: `200 OK` with `{ "deleted": true }`. A follow-up `GET /posts/1` would then return `404 Not Found`.
+
+## Create a new post
+
+Try creating a post. Notice the `201 Created` status and the new `id` in the response:
+
+<Playground task="create-post" client:visible />
+
+## Delete a post
+
+Now delete post number 1. After a successful delete, you could send `GET /posts/1` to confirm it's gone (you'd get a 404):
+
+<Playground task="delete-post" client:visible />
+
+Every modern API you'll encounter uses these same four methods. Once you know GET + POST + PUT + DELETE, you can work with almost any REST API out there.

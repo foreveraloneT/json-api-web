@@ -1,0 +1,55 @@
+---
+title: "Nesting & Reading Structure"
+module: "JSON Fundamentals"
+order: 3
+estMinutes: 7
+---
+import Playground from '../../../components/Playground.tsx';
+
+Real-world JSON is rarely flat. Objects live inside other objects, and arrays hold entire objects. This is called **nesting**, and once you know the pattern, you can navigate any JSON structure with confidence.
+
+## Objects inside objects
+
+A user might have an address, and that address is itself an object:
+
+```json
+{
+  "name": "Ada Lovelace",
+  "address": {
+    "city": "London",
+    "country": "UK"
+  }
+}
+```
+
+To read `city`, you follow the path: `user → address → city`. In JavaScript you'd write `user.address.city`. In most languages it's the same dot-notation idea.
+
+## Arrays of objects
+
+APIs very often return a **list of things** — a list of posts, a list of users. Each item in the list is an object:
+
+```json
+[
+  { "id": 1, "title": "Hello World" },
+  { "id": 2, "title": "What is JSON?" }
+]
+```
+
+To get the title of the first post, the path is `posts[0].title`. The `[0]` means "the first item" (arrays are zero-indexed).
+
+## How to read a nested path
+
+When you see a deep JSON response, break it apart step by step:
+
+1. Start at the outermost level — is it an object `{}` or an array `[]`?
+2. If it's an object, pick the key you care about.
+3. If it's an array, pick an index (like `[0]` for the first item).
+4. Repeat until you've drilled down to the value you want.
+
+## Try it yourself
+
+Fetch posts filtered by a user id. You'll get back an array of post objects — each has a `userId`, `id`, `title`, and `body`. Try reading the path to the `title` of the first post:
+
+<Playground task="filter-posts" client:visible />
+
+After clicking Send, look at the JSON response. The path to the title of the first result is: `[0].title`. You now know how to navigate nested JSON!

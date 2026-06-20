@@ -1,0 +1,58 @@
+---
+title: "URLs & Query Params"
+module: "Requests in Depth"
+order: 1
+estMinutes: 6
+---
+import Playground from '../../../components/Playground.tsx';
+
+A URL is more than just an address — it's a message. Understanding its structure lets you read and write API requests precisely, without guessing.
+
+## Anatomy of a URL
+
+```
+https://api.example.com/posts?userId=2&limit=10
+```
+
+Breaking that down:
+
+- **`https://`** — The protocol (how data travels).
+- **`api.example.com`** — The host (which server).
+- **`/posts`** — The **path** — which resource.
+- **`?userId=2&limit=10`** — The **query string** — extra options.
+
+In the Playground, you only deal with the path and query string because the host is the mock API.
+
+## The query string
+
+The query string starts with a `?` and holds key-value pairs separated by `&`:
+
+```
+?userId=2&limit=10
+```
+
+This means: "filter by userId 2, and only return 10 results."
+
+Query parameters are typically used for:
+- **Filtering** — `?userId=2` — only posts by user 2
+- **Sorting** — `?sort=created_at`
+- **Pagination** — `?page=2&limit=20`
+
+The path identifies the resource; the query string refines *which items* from that resource you want.
+
+## Path parameters vs. query parameters
+
+Both let you narrow down what you're asking for, but they're used differently:
+
+- **Path parameters** (`/users/2`) — for identifying a **specific item** by id. The id is a fundamental part of the address.
+- **Query parameters** (`/posts?userId=2`) — for **filtering or searching** a collection. Optional refinements that don't change the fundamental resource.
+
+## Try filtering
+
+Fetch only the posts by user 2 using a query parameter:
+
+<Playground task="filter-posts" client:visible />
+
+Notice the `?userId=2` at the end of the path. The server reads that parameter and filters the results before returning them. Without it, `GET /posts` would return all posts.
+
+Try changing `userId=2` to `userId=1` to see Ada Lovelace's posts instead.
